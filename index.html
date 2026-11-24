@@ -16,7 +16,7 @@
     <meta property="og:title" content="memeity: a meme folder for the modern era" />
     <meta
       property="og:description"
-      content="One meme folder, synced across your computers, searchable by the words in the memes. For Windows and Mac."
+      content="One meme folder, synced across your computers, searchable by the words in the memes. For Windows, Mac and Linux."
     />
     <meta property="og:image" content="https://memeity.stelle.codes/assets/og.png" />
     <meta property="og:image:width" content="1200" />
@@ -69,7 +69,7 @@
             <a class="btn large" href="https://github.com/purestellenium/memeity">View source</a>
           </div>
           <p class="download-meta" id="download-meta">
-            Windows 10+ and Macs (Apple Silicon and Intel) ·
+            Windows 10+, Macs (Apple Silicon and Intel) and Linux ·
             <a href="https://github.com/purestellenium/memeity/releases/latest">All downloads</a>
           </p>
           </div>
@@ -329,14 +329,14 @@
         <div class="wrap wide">
           <img src="/logo.png" alt="" width="64" height="64" />
           <h2>Stop digging through Downloads.</h2>
-          <p>For Windows 10+ and Macs, Apple Silicon or Intel.</p>
+          <p>For Windows 10+, Macs (Apple Silicon or Intel) and Linux.</p>
           <div class="actions center">
             <a class="btn large primary js-download" href="https://github.com/purestellenium/memeity/releases/latest">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" /></svg>
               <span class="js-download-label">Download memeity</span>
             </a>
           </div>
-          <p class="roadmap"><span>Planned</span> Linux and a web client.</p>
+          <p class="roadmap"><span>Planned</span> A web client.</p>
         </div>
       </section>
     </main>
@@ -356,12 +356,19 @@
       // Link the download buttons straight to the right installer from the latest
       // GitHub release. If anything fails, they keep pointing at the release page.
       // These match the release workflow's file names: _x64-setup.exe (Windows),
-      // _aarch64.dmg (Apple Silicon) and _x64.dmg (Intel Mac).
+      // _aarch64.dmg (Apple Silicon), _x64.dmg (Intel Mac), and on Linux the AppImage
+      // (_amd64 / _aarch64), .deb and .rpm.
       (async () => {
         const buttons = document.querySelectorAll(".js-download");
         const meta = document.getElementById("download-meta");
         const ua = navigator.userAgent;
-        const os = /Windows/i.test(ua) ? "windows" : /Mac/i.test(ua) && !/iPhone|iPad/i.test(ua) ? "mac" : null;
+        const os = /Windows/i.test(ua)
+          ? "windows"
+          : /Mac/i.test(ua) && !/iPhone|iPad/i.test(ua)
+            ? "mac"
+            : /Linux|X11/i.test(ua) && !/Android|CrOS/i.test(ua)
+              ? "linux"
+              : null;
 
         // On a Mac, show Mac keys, matching the app: the global shortcut is still
         // Ctrl+Option+M (macOS names Alt "Option"), but in-app shortcuts use Cmd.
@@ -405,8 +412,25 @@
               ? ` · <a href="${other.browser_download_url}">${intel ? "Apple Silicon" : "Intel"} Mac?</a>`
               : "";
             meta.innerHTML = `${version} · ${here}${swap} · ${all}`;
+          } else if (os === "linux") {
+            // The AppImage runs anywhere recent enough and updates itself; offer the
+            // distro packages beside it. ARM shows
+            // up in the user agent, or in the client hints on Chromium-based browsers.
+            let arm = /aarch64|arm/i.test(ua);
+            try {
+              const hints = await navigator.userAgentData?.getHighEntropyValues(["architecture"]);
+              if (hints?.architecture) arm = hints.architecture === "arm";
+            } catch {}
+            const appimage = find(arm ? "_aarch64.AppImage" : "_amd64.AppImage");
+            const link = (asset, label) => (asset ? ` · <a href="${asset.browser_download_url}">${label}</a>` : "");
+            if (appimage) point(appimage, "Download for Linux");
+            meta.innerHTML =
+              `${version} · ${arm ? "ARM64" : "x86-64"} AppImage` +
+              link(find(arm ? "_arm64.deb" : "_amd64.deb"), ".deb") +
+              link(find(arm ? ".aarch64.rpm" : ".x86_64.rpm"), ".rpm") +
+              ` · ${all}`;
           } else {
-            meta.innerHTML = `${version} · Windows 10+ and Macs (Apple Silicon and Intel) · ${all}`;
+            meta.innerHTML = `${version} · Windows 10+, Macs (Apple Silicon and Intel) and Linux · ${all}`;
           }
           document.getElementById("update-version").textContent = `Up to date · ${version}`;
         } catch {

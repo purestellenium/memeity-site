@@ -67,7 +67,7 @@
       <ul>
         <li>A local copy of your memes, in a <code>memeity</code> folder in your user folder.</li>
         <li>A search index of filenames and image text, and sync bookkeeping, in memeity's app-data folder.</li>
-        <li>Your Google sign-in token, in your operating system's secure credential store (Windows Credential Manager on Windows, Keychain on Mac).</li>
+        <li>Your Google sign-in token, in your operating system's secure credential store (Windows Credential Manager on Windows, Keychain on Mac, the Secret Service, such as GNOME Keyring or KWallet, on Linux). On a Linux desktop without one, it's kept in the kernel keyring instead, which is cleared when you restart.</li>
         <li>Your signed-in email address, in memeity's settings file.</li>
       </ul>
       <p><strong>In your Google Drive:</strong> the memeity folder, your memes, and memeity's metadata files.</p>
@@ -99,6 +99,7 @@
           <ul>
             <li>On Windows: <code>%APPDATA%\com.memeity.app</code> and <code>%LOCALAPPDATA%\com.memeity.app</code></li>
             <li>On Mac: <code>~/Library/Application Support/com.memeity.app</code>, <code>~/Library/Logs/com.memeity.app</code> and <code>~/Library/Caches/com.memeity.app</code></li>
+            <li>On Linux: <code>~/.config/com.memeity.app</code>, <code>~/.local/share/com.memeity.app</code> (logs are inside it) and <code>~/.cache/com.memeity.app</code></li>
           </ul>
         </li>
         <li><strong>Delete Drive data:</strong> delete the memeity folder from your Google Drive. memeity never deletes it for you.</li>
