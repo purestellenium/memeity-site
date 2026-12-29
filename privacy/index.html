@@ -26,7 +26,7 @@
 
     <main class="wrap prose">
       <h1>Privacy policy</h1>
-      <p class="meta">Effective November 5, 2026</p>
+      <p class="meta">Effective December 29, 2026</p>
 
       <p>
         memeity is a desktop app that keeps your meme collection in sync across your devices using your own Google Drive.
@@ -58,6 +58,7 @@
       <ul>
         <li>To keep the memes in your memeity folder in sync between your devices: uploading memes you add, downloading memes added on your other devices, and removing memes you delete in memeity.</li>
         <li>To store small metadata files (in a <code>.meta</code> folder inside your memeity folder) containing the text memeity read from each image, so your other devices can search it without reading the image again.</li>
+        <li>To store, in that same folder, one small file per device counting which memes you copy, paste or drag out and when (how many times each day, and at which hours of the day). memeity uses it to show the memes you use most first on all your devices, and keeps the counts for a yearly recap. The developer never receives it.</li>
         <li>To display your signed-in email address in the app.</li>
       </ul>
       <p>memeity does not use Google user data for advertising, profiling, or training AI or machine-learning models.</p>
@@ -66,7 +67,7 @@
       <p><strong>On your device:</strong></p>
       <ul>
         <li>A local copy of your memes, in a <code>memeity</code> folder in your user folder.</li>
-        <li>A search index of filenames and image text, and sync bookkeeping, in memeity's app-data folder.</li>
+        <li>A search index of filenames and image text, counts of which memes you use and when, and sync bookkeeping, in memeity's app-data folder.</li>
         <li>Your Google sign-in token, in your operating system's secure credential store (Windows Credential Manager on Windows, Keychain on Mac, the Secret Service, such as GNOME Keyring or KWallet, on Linux). On a Linux desktop without one, it's kept in the kernel keyring instead, which is cleared when you restart.</li>
         <li>Your signed-in email address, in memeity's settings file.</li>
       </ul>
@@ -95,6 +96,7 @@
       <ul>
         <li><strong>Sign out:</strong> choose “Sign out of Google” from memeity's tray menu. This removes the sign-in token from your device.</li>
         <li><strong>Revoke access:</strong> remove memeity at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> at any time.</li>
+        <li><strong>Clear your meme history:</strong> choose “Clear…” under Meme history in Settings &gt; General. This removes that device's daily and hourly counts from the device and from its file in your Drive; do it on each device to clear them all.</li>
         <li><strong>Delete local data:</strong> uninstall memeity, then delete the <code>memeity</code> folder in your user folder, plus memeity's app-data, log and cache folders:
           <ul>
             <li>On Windows: <code>%APPDATA%\com.memeity.app</code> and <code>%LOCALAPPDATA%\com.memeity.app</code></li>
